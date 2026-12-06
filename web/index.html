@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SobrIA — la bonne IA, au juste coût environnemental</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%230b7a5c'/><path d='M9 19c0-6 5-10 14-10-1 8-5 13-11 13-1 0-2 0-3-1z' fill='white'/></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M9 19c0-6 5-10 14-10-1 8-5 13-11 13-1 0-2 0-3-1z"/></svg>
+    <div>
+      <div class="brand-name">Sobr<span>IA</span></div>
+      <div class="brand-tag">La bonne IA, au juste coût environnemental</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="copilot" role="tab">Copilote</button>
+    <button class="tab" data-tab="fleet" role="tab">Flotte</button>
+    <button class="tab" data-tab="observatory" role="tab">Observatoire</button>
+    <button class="tab" data-tab="method" role="tab">Méthode &amp; preuves</button>
+  </nav>
+  <div class="topbar-right">
+    <span class="data-badge" id="dataBadge">Données…</span>
+    <button class="icon-btn" id="themeBtn" title="Thème clair / sombre" aria-label="Changer de thème">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ============================ COPILOTE ============================ -->
+<section class="view active" id="view-copilot">
+  <div class="intro">
+    <h1>Quel modèle pour <em>cette</em> requête ?</h1>
+    <p>SobrIA choisit le modèle qui consomme le moins d'énergie (ou de carbone, ou d'eau) tout en gardant le niveau de qualité dont la tâche a besoin, puis compare ce choix à une référence explicite.</p>
+  </div>
+  <div class="grid-copilot">
+    <aside class="panel form-panel">
+      <label class="lbl" for="prompt">1 · Décrivez votre requête <span class="muted">(facultatif)</span></label>
+      <textarea id="prompt" rows="3" placeholder="Ex. : « Corrige ce bug Python dans ma fonction de tri » ou « Rédige un e-mail court pour décaler une réunion »"></textarea>
+      <button class="btn ghost small" id="classifyBtn">Analyser la requête</button>
+      <div class="classify-out" id="classifyOut"></div>
+
+      <div class="lbl">2 · Type de tâche</div>
+      <div class="chips" id="taskChips"></div>
+      <div class="task-bench muted" id="taskBench"></div>
+
+      <div class="row2">
+        <div>
+          <label class="lbl" for="tokens">Longueur de réponse <b id="tokensVal"></b></label>
+          <input type="range" id="tokens" min="100" max="3000" step="50" value="1000" />
+        </div>
+        <div>
+          <label class="lbl" for="quality">Qualité exigée <b id="qualityVal"></b></label>
+          <input type="range" id="quality" min="50" max="100" step="1" value="90" />
+        </div>
+      </div>
+      <div class="hint muted">Qualité = % du score du meilleur modèle sur les benchmarks de cette tâche.</div>
+
+      <div class="lbl">3 · Contraintes et objectif</div>
+      <div class="row2">
+        <div>
+          <label class="sublbl" for="maxTtft">Délai max. avant 1er mot</label>
+          <select id="maxTtft">
+            <option value="">Aucune contrainte</option>
+            <option value="2">≤ 2 s (chat temps réel)</option>
+            <option value="5">≤ 5 s</option>
+            <option value="15">≤ 15 s</option>
+            <option value="60">≤ 60 s</option>
+          </select>
+        </div>
+        <div>
+          <label class="sublbl" for="nReq">Volume (requêtes)</label>
+          <input type="number" id="nReq" value="1000000" min="1" step="1000" />
+        </div>
+      </div>
+      <div class="sublbl">Minimiser</div>
+      <div class="seg" id="objectiveSeg">
+        <button data-v="energy" class="on">Énergie</button>
+        <button data-v="carbon">Carbone</button>
+        <button data-v="water">Eau</button>
+      </div>
+      <label class="sublbl" for="baseline">Référence de comparaison</label>
+      <select id="baseline"></select>
+      <details class="adv">
+        <summary>Options avancées</summary>
+        <div class="sublbl">Hébergeurs autorisés</div>
+        <div class="checks" id="hostChecks"></div>
+        <label class="check"><input type="checkbox" id="inclImputed" /> Inclure les modèles dont le score de tâche est surtout imputé</label>
+      </details>
+    </aside>
+
+    <div class="results">
+      <div class="panel hero" id="hero">
+        <div class="skeleton">Calcul en cours…</div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="two">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Qualité vs impact par requête</h3>
+            <span class="muted small">échelle log · frontière de Pareto en trait</span>
+          </div>
+          <div class="chart" id="chartScatter" style="height:360px"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Le prix de la qualité</h3>
+            <span class="muted small">économie vs référence selon le seuil exigé</span>
+          </div>
+          <div class="chart" id="chartPrice" style="height:360px"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Meilleures alternatives conformes</h3><span class="muted small" id="altNote"></span></div>
+        <div class="table-wrap"><table class="tbl" id="altTable"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FLOTTE ============================ -->
+<section class="view" id="view-fleet">
+  <div class="intro">
+    <h1>Optimiser la flotte LLM d'une organisation</h1>
+    <p>Décrivez votre charge mensuelle par type de tâche. SobrIA affecte chaque usage au modèle le plus sobre qui respecte vos exigences, avec un nombre limité de modèles à intégrer (programmation linéaire en nombres entiers, résolution exacte).</p>
+  </div>
+  <div class="panel">
+    <div class="fleet-controls">
+      <div>
+        <label class="sublbl" for="preset">Scénario type</label>
+        <select id="preset"></select>
+      </div>
+      <div>
+        <label class="sublbl" for="maxModels">Modèles max. <b id="maxModelsVal"></b></label>
+        <input type="range" id="maxModels" min="1" max="6" value="3" />
+      </div>
+      <div>
+        <label class="sublbl" for="fleetBaseline">Situation actuelle (référence)</label>
+        <select id="fleetBaseline"></select>
+      </div>
+      <div>
+        <label class="sublbl" for="growth">Croissance mensuelle</label>
+        <select id="growth">
+          <option value="0">0 %</option><option value="0.02">2 %</option>
+          <option value="0.05" selected>5 %</option><option value="0.1">10 %</option>
+        </select>
+      </div>
+      <div>
+        <div class="sublbl">Minimiser</div>
+        <div class="seg" id="fleetObjSeg">
+          <button data-v="energy" class="on">Énergie</button>
+          <button data-v="carbon">Carbone</button>
+          <button data-v="water">Eau</button>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="tbl edit" id="linesTable"></table></div>
+    <div class="fleet-actions">
+      <button class="btn ghost small" id="addLine">+ Ajouter un usage</button>
+      <button class="btn" id="runFleet">Optimiser la flotte</button>
+    </div>
+  </div>
+  <div id="fleetOut"></div>
+</section>
+
+<!-- ============================ OBSERVATOIRE ============================ -->
+<section class="view" id="view-observatory">
+  <div class="intro">
+    <h1>Ce que révèlent les données</h1>
+    <p>Quatre constats issus du jeu de données officiel (fenêtre récente du catalogue, réponses de 1 000 tokens), qui justifient un choix de modèle tenant compte de la tâche.</p>
+  </div>
+  <div class="kpis big" id="obsKpis"></div>
+  <div class="two">
+    <div class="panel">
+      <div class="panel-head"><h3>Le catalogue : qualité générale vs énergie</h3><span class="muted small">1 point = 1 modèle</span></div>
+      <div class="chart" id="chartCatalog" style="height:380px"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>La « taxe du raisonnement »</h3><span class="muted small">même modèle, effort de raisonnement croissant</span></div>
+      <div class="chart" id="chartReasoning" style="height:380px"></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <div class="panel-head"><h3>Même modèle, configuration différente</h3><span class="muted small">Wh par requête de 1 000 tokens</span></div>
+      <div class="chart" id="chartHosts" style="height:340px"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Intensité carbone et eau par hébergeur</h3><span class="muted small">par Wh consommé (paramètres du dataset)</span></div>
+      <div class="chart" id="chartIntensity" style="height:340px"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Trajectoire : énergie d'un modèle dans le temps</h3>
+      <select id="trendModel" class="inline-select"></select>
+    </div>
+    <div class="chart" id="chartTrend" style="height:320px"></div>
+    <p class="muted small" id="trendNote"></p>
+  </div>
+</section>
+
+<!-- ============================ METHODE ============================ -->
+<section class="view" id="view-method">
+  <div class="intro">
+    <h1>Méthode &amp; preuves</h1>
+    <p>Chaque chiffre affiché provient du fichier <code>master_environmental_dataset.csv</code>. Chaque composant est évalué sur des données qui n'ont pas servi à prendre la décision.</p>
+  </div>
+  <div class="pipeline" id="pipeline"></div>
+  <div class="kpis" id="evalKpis"></div>
+  <div class="two">
+    <div class="panel">
+      <div class="panel-head"><h3>Backtest hors-période du routage</h3><span class="muted small">économies réellement observées après chaque décision</span></div>
+      <div class="chart" id="chartBacktest" style="height:320px"></div>
+      <div class="table-wrap"><table class="tbl" id="btTable"></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Validation des estimateurs</h3></div>
+      <div class="table-wrap"><table class="tbl" id="impactTable"></table></div>
+      <div class="table-wrap"><table class="tbl" id="imputeTable"></table></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Qualité des données : ce que nous avons vérifié</h3></div>
+    <ul class="findings" id="dqList"></ul>
+  </div>
+</section>
+</main>
+<footer>SobrIA · MindShift 3.0 — GDSC ENET'Com · Données : master_environmental_dataset.csv (fourni par les organisateurs) · Aucune donnée externe</footer>
+<div class="toast" id="toast"></div>
+<script src="/static/vendor/echarts.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

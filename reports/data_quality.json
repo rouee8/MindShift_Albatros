@@ -1,0 +1,128 @@
+{
+  "shape": [
+    59926,
+    109
+  ],
+  "exact_duplicate_rows": 0,
+  "key_duplicate_rows": 519,
+  "n_dates": 402,
+  "n_models": 82,
+  "n_api_ids": 62,
+  "n_companies": 8,
+  "missing_pct": {
+    "Artificial Analysis Intelligence Index": 26.6,
+    "LiveCodeBench (Coding)": 12.9,
+    "SciCode (Coding)": 12.9,
+    "Terminal-Bench Hard (Agentic Coding & Terminal Use)": 3.4,
+    "AIME 2025 (Competition Math)": 12.9,
+    "GPQA Diamond (Scientific Reasoning)": 12.9,
+    "Humanity's Last Exam (Reasoning & Knowledge)": 12.9,
+    "IFBench (Instruction Following)": 12.9,
+    "AA-LCR (Long Context Reasoning)": 3.1,
+    "𝜏²-Bench Telecom (Agentic Tool Use)": 2.7,
+    "AA-OmniscienceAccuracy": 34.7,
+    "AA-OmniscienceNon-HallucinationRate": 34.7,
+    "GDPval-AA": 34.7,
+    "MMMU-Pro (Visual Reasoning)": 21.9,
+    "Chatbot Arena": 99.4
+  },
+  "chatbot_arena_values": [
+    "--"
+  ],
+  "energy_range_wh": [
+    0.042384541,
+    62.60699856621291
+  ],
+  "energy_spread_factor": 1477.118710952017,
+  "check_carbon_eq_energy_x_cif": 4.27686434045782e-08,
+  "check_site_water_eq_energy_x_wue_over_pue": 7.23166726501745e-08,
+  "check_combined_eq_mean_of_min_max": 1.1796753796033954e-08,
+  "check_1B_eq_mean_x_1000": 1.0633646074786895e-08,
+  "projection_100B_over_1B": {
+    "Energy Consumption of N Billion Prompts (MWh)": {
+      "share_rows_not_100x": 91.7,
+      "min_ratio": 10.0
+    },
+    "Household Energy Equiv. – NB Prompts (MWh)": {
+      "share_rows_not_100x": 91.7,
+      "min_ratio": 10.0
+    },
+    "University Energy Equiv. – NB Prompts (MWh)": {
+      "share_rows_not_100x": 91.7,
+      "min_ratio": 10.0
+    },
+    "Carbon Emissions of N Billion Prompts (TonsCO2e)": {
+      "share_rows_not_100x": 0.0,
+      "min_ratio": 100.0
+    },
+    "Water Consumption of N Billion Prompts (Kiloliter)": {
+      "share_rows_not_100x": 0.0,
+      "min_ratio": 100.0
+    }
+  },
+  "atlantic_flight_factor_range": [
+    59.99999988922682,
+    504.000008908866
+  ],
+  "physical_formula_ratio": {
+    "mean": 1.0248,
+    "50%": 1.0249,
+    "std": 0.2313
+  },
+  "physical_formula_r2_log": 0.9412298857600682,
+  "aaii_rescale_dates": {
+    "2026-01-07": 35,
+    "2026-01-24": 12,
+    "2026-01-22": 10
+  },
+  "ttft_equals_first_chunk_pct": 93.2,
+  "infra_unique_values_per_host": {
+    "AWS": {
+      "CIF": 2,
+      "PUE": 1,
+      "GPUs Power Draw": 1,
+      "Max GPU Power Utilization": 4
+    },
+    "Anthropic": {
+      "CIF": 2,
+      "PUE": 1,
+      "GPUs Power Draw": 1,
+      "Max GPU Power Utilization": 1
+    },
+    "Azure": {
+      "CIF": 2,
+      "PUE": 1,
+      "GPUs Power Draw": 2,
+      "Max GPU Power Utilization": 5
+    },
+    "DeepSeek": {
+      "CIF": 1,
+      "PUE": 1,
+      "GPUs Power Draw": 1,
+      "Max GPU Power Utilization": 1
+    },
+    "Google": {
+      "CIF": 1,
+      "PUE": 1,
+      "GPUs Power Draw": 1,
+      "Max GPU Power Utilization": 1
+    },
+    "xAI": {
+      "CIF": 1,
+      "PUE": 1,
+      "GPUs Power Draw": 1,
+      "Max GPU Power Utilization": 2
+    }
+  },
+  "cif_change_dates": {
+    "AWS -> 0.3": "2025-10-26",
+    "AWS -> 0.385": "2025-09-10",
+    "Anthropic -> 0.3": "2025-10-26",
+    "Anthropic -> 0.385": "2025-09-10",
+    "Azure -> 0.34": "2025-10-26",
+    "Azure -> 0.3528": "2025-09-10",
+    "DeepSeek -> 0.6": "2025-09-10",
+    "Google -> 0.231": "2025-09-10",
+    "xAI -> 0.385": "2025-09-10"
+  }
+}

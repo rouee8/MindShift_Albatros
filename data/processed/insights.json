@@ -1,0 +1,718 @@
+{
+  "spread": {
+    "min_model": "Llama 3.1 8B",
+    "min_wh": 0.1107025024318433,
+    "max_model": "GPT-5 (high)",
+    "max_wh": 21.72475059763609,
+    "factor": 196.24444001174643,
+    "median_wh": 2.9527235203012694,
+    "n_models": 56
+  },
+  "reasoning_tax": {
+    "GPT-5": {
+      "variants": [
+        {
+          "model": "GPT-5 (minimal)",
+          "energy_wh": 3.2083781252766026,
+          "fixed_share": 0.08280441721392669,
+          "ttft_s": 1.22,
+          "quality": 34.46666666666667
+        },
+        {
+          "model": "GPT-5 (low)",
+          "energy_wh": 5.007280168055122,
+          "fixed_share": 0.3616912628300056,
+          "ttft_s": 7.87,
+          "quality": 56.333333333333336
+        },
+        {
+          "model": "GPT-5 (medium)",
+          "energy_wh": 11.21840337656953,
+          "fixed_share": 0.7474064961997308,
+          "ttft_s": 36.53,
+          "quality": 59.8111111111111
+        },
+        {
+          "model": "GPT-5 (high)",
+          "energy_wh": 21.72475059763609,
+          "fixed_share": 0.8872442841308733,
+          "ttft_s": 84.61,
+          "quality": 62.67777777777778
+        }
+      ],
+      "energy_factor": 6.77125630127002,
+      "quality_gain_pts": 28.21111111111111
+    },
+    "GPT-5 mini": {
+      "variants": [
+        {
+          "model": "GPT-5 mini (minimal)",
+          "energy_wh": 1.1581837915862234,
+          "fixed_share": 0.08592321755027421,
+          "ttft_s": 0.94,
+          "quality": 33.96666666666667
+        },
+        {
+          "model": "GPT-5 mini (medium)",
+          "energy_wh": 2.928200715546985,
+          "fixed_share": 0.5461023811469085,
+          "ttft_s": 13.99,
+          "quality": 56.51111111111111
+        },
+        {
+          "model": "GPT-5 mini (high)",
+          "energy_wh": 10.597522454930052,
+          "fixed_share": 0.8847179856081934,
+          "ttft_s": 78.31,
+          "quality": 59.611111111111114
+        }
+      ],
+      "energy_factor": 9.150121536769147,
+      "quality_gain_pts": 25.644444444444446
+    },
+    "GPT-5 nano": {
+      "variants": [
+        {
+          "model": "GPT-5 nano (minimal)",
+          "energy_wh": 0.45128229629507355,
+          "fixed_share": 0.14208747276127726,
+          "ttft_s": 0.98,
+          "quality": 22.11111111111111
+        },
+        {
+          "model": "GPT-5 nano (medium)",
+          "energy_wh": 2.938674304925736,
+          "fixed_share": 0.871608539572816,
+          "ttft_s": 43.24,
+          "quality": 43.67777777777778
+        },
+        {
+          "model": "GPT-5 nano (high)",
+          "energy_wh": 5.931661725842236,
+          "fixed_share": 0.9336375828949542,
+          "ttft_s": 89.61,
+          "quality": 45.97777777777778
+        }
+      ],
+      "energy_factor": 13.144016006255615,
+      "quality_gain_pts": 23.86666666666667
+    }
+  },
+  "host_effect": [
+    {
+      "a": "DeepSeek V3 (Azure)",
+      "b": "DeepSeek V3 (DeepSeek)",
+      "label": "Même modèle, hébergeur différent",
+      "energy_a": 2.0863376743841457,
+      "energy_b": 6.550763449998298,
+      "host_a": "Azure",
+      "host_b": "DeepSeek",
+      "factor": 3.1398385459975846,
+      "carbon_a": 0.7093548092906096,
+      "carbon_b": 3.9304580701291156,
+      "identical_benchmarks": false
+    },
+    {
+      "a": "Gemini 2.5 Pro (AI Studio)",
+      "b": "Gemini 2.5 Pro Vertex",
+      "label": "Même modèle, point d'accès différent",
+      "energy_a": 1.8089308019190475,
+      "energy_b": 2.2039819352067784,
+      "host_a": "Google",
+      "host_b": "Google",
+      "factor": 1.21838930094431,
+      "carbon_a": 0.4178630152432999,
+      "carbon_b": 0.5091198270327658,
+      "identical_benchmarks": true
+    },
+    {
+      "a": "Llama 3.1 70B Latency Optimized",
+      "b": "Llama 3.1 70B Standard",
+      "label": "Même modèle, mode de service différent",
+      "energy_a": 0.8551028111874128,
+      "energy_b": 3.765923638325433,
+      "host_a": "AWS",
+      "host_b": "AWS",
+      "factor": 4.404059475720816,
+      "carbon_a": 0.2565308433562238,
+      "carbon_b": 1.1297770914976297,
+      "identical_benchmarks": true
+    },
+    {
+      "a": "Llama 3.1 405B Latency Optimized",
+      "b": "Llama 3.1 405B Standard",
+      "label": "Même modèle, mode de service différent",
+      "energy_a": 2.614508564982492,
+      "energy_b": 15.478179612186903,
+      "host_a": "AWS",
+      "host_b": "AWS",
+      "factor": 5.920110501642419,
+      "carbon_a": 0.7843525694947476,
+      "carbon_b": 4.643453883656071,
+      "identical_benchmarks": true
+    },
+    {
+      "a": "Grok 3 mini Reasoning (high)",
+      "b": "Grok 3 mini Reasoning (high) Fast",
+      "label": "Même modèle, mode de service différent",
+      "energy_a": 2.966772735676803,
+      "energy_b": 2.776570475,
+      "host_a": "xAI",
+      "host_b": "xAI",
+      "factor": 1.068502587054558,
+      "carbon_a": 1.1422075032355692,
+      "carbon_b": 1.0689796328749999,
+      "identical_benchmarks": true
+    }
+  ],
+  "hosts": [
+    {
+      "host": "AWS",
+      "carbon_per_wh": 0.3,
+      "water_per_wh": 5.277894736842105,
+      "n_models": 16
+    },
+    {
+      "host": "Anthropic",
+      "carbon_per_wh": 0.3,
+      "water_per_wh": 5.277894736842105,
+      "n_models": 6
+    },
+    {
+      "host": "Azure",
+      "carbon_per_wh": 0.34,
+      "water_per_wh": 4.617857142857143,
+      "n_models": 29
+    },
+    {
+      "host": "DeepSeek",
+      "carbon_per_wh": 0.6000000000000001,
+      "water_per_wh": 6.9608818897637805,
+      "n_models": 3
+    },
+    {
+      "host": "Google",
+      "carbon_per_wh": 0.23099999999999998,
+      "water_per_wh": 1.3752293577981651,
+      "n_models": 3
+    },
+    {
+      "host": "xAI",
+      "carbon_per_wh": 0.385,
+      "water_per_wh": 3.3819999999999997,
+      "n_models": 4
+    }
+  ],
+  "fixed_share": {
+    "reasoning_median": 0.6732763682083325,
+    "non_reasoning_median": 0.09240562268830596,
+    "reasoning_energy_median": 5.469470946948679,
+    "non_reasoning_energy_median": 1.4042610746265538
+  },
+  "scatter": [
+    {
+      "model": "Claude 3 Haiku",
+      "energy_wh": 1.8489571784146681,
+      "quality": 18.292103564932162,
+      "company": "Anthropic",
+      "host": "Anthropic",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "Claude 4 Opus",
+      "energy_wh": 7.202266310926137,
+      "quality": 49.29707524661694,
+      "company": "Anthropic",
+      "host": "Anthropic",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Claude 4 Sonnet",
+      "energy_wh": 6.099387346231932,
+      "quality": 53.44444444444444,
+      "company": "Anthropic",
+      "host": "Anthropic",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Claude 4.1 Opus",
+      "energy_wh": 7.777379647274809,
+      "quality": 54.6409238835059,
+      "company": "Anthropic",
+      "host": "Anthropic",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Claude 4.5 Haiku",
+      "energy_wh": 4.517798094318912,
+      "quality": 53.01111111111111,
+      "company": "Anthropic",
+      "host": "Anthropic",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Claude 4.5 Sonnet",
+      "energy_wh": 6.279174040044997,
+      "quality": 58.86666666666666,
+      "company": "Anthropic",
+      "host": "Anthropic",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "DeepSeek R1 (Azure)",
+      "energy_wh": 6.775729739106096,
+      "quality": 44.51186848648698,
+      "company": "DeepSeek",
+      "host": "Azure",
+      "reasoning": "reasoning",
+      "size": "Large"
+    },
+    {
+      "model": "DeepSeek V3 (Azure)",
+      "energy_wh": 2.0863376743841457,
+      "quality": 34.43928739740008,
+      "company": "DeepSeek",
+      "host": "Azure",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "DeepSeek V3 (DeepSeek)",
+      "energy_wh": 6.550763449998298,
+      "quality": 42.46471225094414,
+      "company": "DeepSeek",
+      "host": "DeepSeek",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "DeepSeek V3.2",
+      "energy_wh": 18.482494351990315,
+      "quality": 58.95407596874179,
+      "company": "DeepSeek",
+      "host": "DeepSeek",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "DeepSeek V3.2 Exp",
+      "energy_wh": 18.265983177638045,
+      "quality": 52.26588271423994,
+      "company": "DeepSeek",
+      "host": "DeepSeek",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "GPT-4.1",
+      "energy_wh": 2.010963534561787,
+      "quality": 38.077777777777776,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "GPT-4.1 mini",
+      "energy_wh": 1.4871387614963985,
+      "quality": 34.96666666666667,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "none",
+      "size": "Medium"
+    },
+    {
+      "model": "GPT-4.1 nano",
+      "energy_wh": 0.4028145964151237,
+      "quality": 21.6,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "none",
+      "size": "Small"
+    },
+    {
+      "model": "GPT-4o (Aug)",
+      "energy_wh": 1.6374937720054188,
+      "quality": 27.87994473757182,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "GPT-4o (Nov)",
+      "energy_wh": 1.321383387756709,
+      "quality": 22.589486038986216,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "GPT-4o mini",
+      "energy_wh": 1.5571325936499787,
+      "quality": 18.870931701398288,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "none",
+      "size": "Medium"
+    },
+    {
+      "model": "GPT-5 (high)",
+      "energy_wh": 21.72475059763609,
+      "quality": 62.67777777777778,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "high",
+      "size": "Large"
+    },
+    {
+      "model": "GPT-5 (low)",
+      "energy_wh": 5.007280168055122,
+      "quality": 56.333333333333336,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "low",
+      "size": "Large"
+    },
+    {
+      "model": "GPT-5 (medium)",
+      "energy_wh": 11.21840337656953,
+      "quality": 59.8111111111111,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "medium",
+      "size": "Large"
+    },
+    {
+      "model": "GPT-5 (minimal)",
+      "energy_wh": 3.2083781252766026,
+      "quality": 34.46666666666667,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "minimal",
+      "size": "Large"
+    },
+    {
+      "model": "GPT-5 mini (high)",
+      "energy_wh": 10.597522454930052,
+      "quality": 59.611111111111114,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "high",
+      "size": "Medium"
+    },
+    {
+      "model": "GPT-5 mini (medium)",
+      "energy_wh": 2.928200715546985,
+      "quality": 56.51111111111111,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "medium",
+      "size": "Medium"
+    },
+    {
+      "model": "GPT-5 mini (minimal)",
+      "energy_wh": 1.1581837915862234,
+      "quality": 33.96666666666667,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "minimal",
+      "size": "Medium"
+    },
+    {
+      "model": "GPT-5 nano (high)",
+      "energy_wh": 5.931661725842236,
+      "quality": 45.97777777777778,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "high",
+      "size": "Small"
+    },
+    {
+      "model": "GPT-5 nano (medium)",
+      "energy_wh": 2.938674304925736,
+      "quality": 43.67777777777778,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "medium",
+      "size": "Small"
+    },
+    {
+      "model": "GPT-5 nano (minimal)",
+      "energy_wh": 0.45128229629507355,
+      "quality": 22.11111111111111,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "minimal",
+      "size": "Small"
+    },
+    {
+      "model": "Gemini 2.5 Flash (Vertex)",
+      "energy_wh": 1.6050410725578628,
+      "quality": 45.52222222222222,
+      "company": "Google",
+      "host": "Google",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Gemini 2.5 Pro (AI Studio)",
+      "energy_wh": 1.8089308019190475,
+      "quality": 53.03333333333333,
+      "company": "Google",
+      "host": "Google",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Gemini 2.5 Pro Vertex",
+      "energy_wh": 2.2039819352067784,
+      "quality": 53.03333333333333,
+      "company": "Google",
+      "host": "Google",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Grok 3 Fast",
+      "energy_wh": 6.245061175183971,
+      "quality": 39.66931915495235,
+      "company": "xAI",
+      "host": "xAI",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Grok 3 mini Reasoning (high)",
+      "energy_wh": 2.966772735676803,
+      "quality": 48.93617539564967,
+      "company": "xAI",
+      "host": "xAI",
+      "reasoning": "high",
+      "size": "Medium"
+    },
+    {
+      "model": "Grok 3 mini Reasoning (high) Fast",
+      "energy_wh": 2.776570475,
+      "quality": 48.93617539564967,
+      "company": "xAI",
+      "host": "xAI",
+      "reasoning": "high",
+      "size": "Medium"
+    },
+    {
+      "model": "Grok 4",
+      "energy_wh": 9.097571793169118,
+      "quality": 58.15555555555555,
+      "company": "xAI",
+      "host": "xAI",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Kimi K2 Thinking",
+      "energy_wh": 4.9843057480495645,
+      "quality": 59.08442507175099,
+      "company": "Moonshot",
+      "host": "AWS",
+      "reasoning": "reasoning",
+      "size": "Large"
+    },
+    {
+      "model": "Llama 3 70B",
+      "energy_wh": 2.6337281602270943,
+      "quality": 15.489630505216635,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Medium"
+    },
+    {
+      "model": "Llama 3 8B",
+      "energy_wh": 0.3222239169410262,
+      "quality": 11.374831227995164,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Micro"
+    },
+    {
+      "model": "Llama 3.1 405B Latency Optimized",
+      "energy_wh": 2.614508564982492,
+      "quality": 24.402404756079225,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "Llama 3.1 405B Standard",
+      "energy_wh": 15.478179612186903,
+      "quality": 24.402404756079225,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "implicit",
+      "size": "Large"
+    },
+    {
+      "model": "Llama 3.1 70B Latency Optimized",
+      "energy_wh": 0.8551028111874128,
+      "quality": 17.550261495189723,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Medium"
+    },
+    {
+      "model": "Llama 3.1 70B Standard",
+      "energy_wh": 3.765923638325433,
+      "quality": 17.550261495189723,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "implicit",
+      "size": "Medium"
+    },
+    {
+      "model": "Llama 3.1 8B",
+      "energy_wh": 0.1107025024318433,
+      "quality": 17.121937622586724,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Micro"
+    },
+    {
+      "model": "Llama 3.2 11B (Vision)",
+      "energy_wh": 0.1888956805810589,
+      "quality": 13.133333333333333,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Micro"
+    },
+    {
+      "model": "Llama 3.2 1B",
+      "energy_wh": 0.3347139375504344,
+      "quality": 11.116562346879387,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Nano"
+    },
+    {
+      "model": "Llama 3.2 3B",
+      "energy_wh": 0.5306173801951484,
+      "quality": 13.27257553837997,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Nano"
+    },
+    {
+      "model": "Llama 3.2 90B (Vision)",
+      "energy_wh": 3.548929392319994,
+      "quality": 18.179275605579214,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "Llama 3.3 70B",
+      "energy_wh": 0.9260626815118436,
+      "quality": 21.707365355336677,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Medium"
+    },
+    {
+      "model": "Llama 4 Maverick",
+      "energy_wh": 0.1361125494439488,
+      "quality": 30.133333333333333,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Micro"
+    },
+    {
+      "model": "Llama 4 Scout",
+      "energy_wh": 0.1663718652974043,
+      "quality": 23.91111111111111,
+      "company": "Meta",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Micro"
+    },
+    {
+      "model": "Mistral Large 2 (AWS)",
+      "energy_wh": 7.2136392773119455,
+      "quality": 18.65978765885938,
+      "company": "Mistral AI",
+      "host": "AWS",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "Mistral Medium 3",
+      "energy_wh": 5.7085512172904656,
+      "quality": 29.0,
+      "company": "Mistral AI",
+      "host": "Azure",
+      "reasoning": "none",
+      "size": "Large"
+    },
+    {
+      "model": "o1",
+      "energy_wh": 7.497270215003022,
+      "quality": 47.48639279364657,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "reasoning",
+      "size": "Large"
+    },
+    {
+      "model": "o3",
+      "energy_wh": 3.5492157409729805,
+      "quality": 56.56666666666667,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "reasoning",
+      "size": "Large"
+    },
+    {
+      "model": "o3-mini",
+      "energy_wh": 1.5926757657239583,
+      "quality": 42.62121107392871,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "reasoning",
+      "size": "Medium"
+    },
+    {
+      "model": "o3-mini (high)",
+      "energy_wh": 3.7239265659999994,
+      "quality": 43.37404920998031,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "high",
+      "size": "Medium"
+    },
+    {
+      "model": "o4-mini (high)",
+      "energy_wh": 3.4016395420249106,
+      "quality": 52.666666666666664,
+      "company": "OpenAI",
+      "host": "Azure",
+      "reasoning": "high",
+      "size": "Medium"
+    }
+  ]
+}

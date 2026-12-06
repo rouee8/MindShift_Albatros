@@ -1,0 +1,17 @@
+{
+  "catalog_end": "2026-11-18",
+  "window_days": 49,
+  "imputer": "KNN (k=5)",
+  "clean_log": {
+    "raw_rows": 59926,
+    "raw_cols": 109,
+    "rows_missing_impact": 5,
+    "duplicate_key_rows": 1020,
+    "duplicate_key_models": [
+      "DeepSeek R1 (DeepSeek)",
+      "DeepSeek R1 (DeepSeek) [128k]",
+      "DeepSeek V3 (DeepSeek)"
+    ],
+    "clean_rows": 59402
+  }
+}

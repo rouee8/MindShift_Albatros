@@ -1,0 +1,26 @@
+{
+  "out_of_time": {
+    "protocol": "8 dates de décision (tous les 30 j depuis 2026-03-15), prévision des 30 jours suivants",
+    "n_test_rows": 26942,
+    "physical_mape": 19.708372611690997,
+    "physical_median_ape": 8.943001200771596,
+    "proportional_mape": 23.291353524786455,
+    "hybrid_mape": 13.114072944818453,
+    "hybrid_median_ape": 3.3878085694201103,
+    "common_subset_rows": 24564,
+    "common_physical_mape": 17.78599304548164,
+    "common_naive_lookup_mape": 10.56593194930193,
+    "common_hybrid_mape": 10.567801216016179,
+    "naive_coverage_pct": 91.17363224704921
+  },
+  "unseen_length": {
+    "protocol": "Pour chaque modèle, une longueur de sortie est retirée ; l'énergie à cette longueur est prédite à partir des autres (120 derniers jours)",
+    "n_cases": 155,
+    "physical_mape": 31.32732095399082,
+    "physical_median_ape": 13.96088334955714,
+    "proportional_mape": 43.97260124046593,
+    "proportional_median_ape": 26.91979950462319,
+    "hybrid_mape": 31.77020698631907,
+    "hybrid_median_ape": 15.29146702059008
+  }
+}

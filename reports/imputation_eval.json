@@ -1,0 +1,39 @@
+{
+  "protocol": "20 répétitions, 15 % des cellules observées masquées",
+  "n_models": 64,
+  "n_observed_cells": 735,
+  "results": {
+    "moyenne par benchmark (référence)": {
+      "mae": 15.374087998518906,
+      "mae_std": 0.7048947745630706
+    },
+    "KNN (k=5)": {
+      "mae": 5.965246974794573,
+      "mae_std": 0.8205040816494509
+    },
+    "Iterative (BayesianRidge)": {
+      "mae": 7.601562806096356,
+      "mae_std": 0.7165230785968303
+    },
+    "Low-rank (rang 2)": {
+      "mae": 7.8782627056003305,
+      "mae_std": 0.9813893410072192
+    }
+  },
+  "best": "KNN (k=5)",
+  "best_per_benchmark_mae": {
+    "livecodebench": 5.473161998042596,
+    "scicode": 2.590467783056222,
+    "terminalbench": 3.933829965341407,
+    "aime25": 7.1470880203813065,
+    "gpqa": 4.207855183724132,
+    "hle": 1.5415448646886272,
+    "ifbench": 5.15554652306569,
+    "lcr": 8.010409855643438,
+    "tau2": 13.10938588153366,
+    "omni_acc": 4.4072895176690885,
+    "omni_nonhallu": 12.30760698222325,
+    "gdpval": 6.1344167140876245,
+    "mmmu": 4.414065800506244
+  }
+}

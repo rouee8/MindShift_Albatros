@@ -1,0 +1,778 @@
+{
+  "workload": [
+    {
+      "threshold": 0.7,
+      "routed_wh": 1.9524538975817423,
+      "savings_vs_baseline_pct": 90.34616665692829,
+      "savings_vs_best_quality_pct": 82.97798970977512
+    },
+    {
+      "threshold": 0.75,
+      "routed_wh": 2.021746546751391,
+      "savings_vs_baseline_pct": 90.00355181321173,
+      "savings_vs_best_quality_pct": 82.37387803847594
+    },
+    {
+      "threshold": 0.8,
+      "routed_wh": 2.244333235078909,
+      "savings_vs_baseline_pct": 88.90298047774432,
+      "savings_vs_best_quality_pct": 80.43330832573092
+    },
+    {
+      "threshold": 0.85,
+      "routed_wh": 2.3351185549820306,
+      "savings_vs_baseline_pct": 88.45409594867671,
+      "savings_vs_best_quality_pct": 79.64181785750203
+    },
+    {
+      "threshold": 0.9,
+      "routed_wh": 2.509147048887424,
+      "savings_vs_baseline_pct": 87.59361874140986,
+      "savings_vs_best_quality_pct": 78.12459134694576
+    },
+    {
+      "threshold": 0.95,
+      "routed_wh": 8.03920898393774,
+      "savings_vs_baseline_pct": 60.250439799277956,
+      "savings_vs_best_quality_pct": 29.912046466578644
+    },
+    {
+      "threshold": 1.0,
+      "routed_wh": 11.223521429060709,
+      "savings_vs_baseline_pct": 44.50572915819133,
+      "savings_vs_best_quality_pct": 2.150367035730505
+    }
+  ],
+  "per_task": {
+    "code": [
+      {
+        "threshold": 0.7,
+        "model": "o3-mini",
+        "savings_pct": 82.49339711812097,
+        "impact": 1.5926757657239583
+      },
+      {
+        "threshold": 0.72,
+        "model": "o3-mini",
+        "savings_pct": 82.49339711812097,
+        "impact": 1.5926757657239583
+      },
+      {
+        "threshold": 0.75,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 82.35747835743376,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.78,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.8,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.82,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.85,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.88,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.9,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.93,
+        "model": "o3",
+        "savings_pct": 60.987219208999285,
+        "impact": 3.5492157409729805
+      },
+      {
+        "threshold": 0.95,
+        "model": "o3",
+        "savings_pct": 60.987219208999285,
+        "impact": 3.5492157409729805
+      },
+      {
+        "threshold": 0.98,
+        "model": "Grok 4",
+        "savings_pct": 0.0,
+        "impact": 9.097571793169118
+      },
+      {
+        "threshold": 1.0,
+        "model": "Grok 4",
+        "savings_pct": 0.0,
+        "impact": 9.097571793169118
+      }
+    ],
+    "math": [
+      {
+        "threshold": 0.7,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 67.79810160751194,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.72,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 67.79810160751194,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.75,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 67.79810160751194,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.78,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 63.70746713066489,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.8,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 63.70746713066489,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.82,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 63.70746713066489,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.85,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 63.70746713066489,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.88,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 63.70746713066489,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.9,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 63.70746713066489,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.93,
+        "model": "o4-mini (high)",
+        "savings_pct": 31.75299201185593,
+        "impact": 3.4016395420249106
+      },
+      {
+        "threshold": 0.95,
+        "model": "o4-mini (high)",
+        "savings_pct": 31.75299201185593,
+        "impact": 3.4016395420249106
+      },
+      {
+        "threshold": 0.98,
+        "model": "Kimi K2 Thinking",
+        "savings_pct": 0.0,
+        "impact": 4.9843057480495645
+      },
+      {
+        "threshold": 1.0,
+        "model": "Kimi K2 Thinking",
+        "savings_pct": 0.0,
+        "impact": 4.9843057480495645
+      }
+    ],
+    "science": [
+      {
+        "threshold": 0.7,
+        "model": "o3-mini",
+        "savings_pct": 82.49339711812097,
+        "impact": 1.5926757657239583
+      },
+      {
+        "threshold": 0.72,
+        "model": "o3-mini",
+        "savings_pct": 82.49339711812097,
+        "impact": 1.5926757657239583
+      },
+      {
+        "threshold": 0.75,
+        "model": "o3-mini",
+        "savings_pct": 82.49339711812097,
+        "impact": 1.5926757657239583
+      },
+      {
+        "threshold": 0.78,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 82.35747835743376,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.8,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 82.35747835743376,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.82,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 82.35747835743376,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.85,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.88,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.9,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.93,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 80.11633386309435,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.95,
+        "model": "Grok 4",
+        "savings_pct": 0.0,
+        "impact": 9.097571793169118
+      },
+      {
+        "threshold": 0.98,
+        "model": "Grok 4",
+        "savings_pct": 0.0,
+        "impact": 9.097571793169118
+      },
+      {
+        "threshold": 1.0,
+        "model": "Grok 4",
+        "savings_pct": 0.0,
+        "impact": 9.097571793169118
+      }
+    ],
+    "writing": [
+      {
+        "threshold": 0.7,
+        "model": "Claude 4.1 Opus",
+        "savings_pct": 82.89874990141696,
+        "impact": 2.348017175568889
+      },
+      {
+        "threshold": 0.72,
+        "model": "Claude 4.1 Opus",
+        "savings_pct": 82.89874990141696,
+        "impact": 2.348017175568889
+      },
+      {
+        "threshold": 0.75,
+        "model": "o3",
+        "savings_pct": 81.27653223567634,
+        "impact": 2.570749134911781
+      },
+      {
+        "threshold": 0.78,
+        "model": "o3",
+        "savings_pct": 81.27653223567634,
+        "impact": 2.570749134911781
+      },
+      {
+        "threshold": 0.8,
+        "model": "o3",
+        "savings_pct": 81.27653223567634,
+        "impact": 2.570749134911781
+      },
+      {
+        "threshold": 0.82,
+        "model": "o3",
+        "savings_pct": 81.27653223567634,
+        "impact": 2.570749134911781
+      },
+      {
+        "threshold": 0.85,
+        "model": "o3",
+        "savings_pct": 81.27653223567634,
+        "impact": 2.570749134911781
+      },
+      {
+        "threshold": 0.88,
+        "model": "o3",
+        "savings_pct": 81.27653223567634,
+        "impact": 2.570749134911781
+      },
+      {
+        "threshold": 0.9,
+        "model": "o3",
+        "savings_pct": 81.27653223567634,
+        "impact": 2.570749134911781
+      },
+      {
+        "threshold": 0.93,
+        "model": "o3",
+        "savings_pct": 81.27653223567634,
+        "impact": 2.570749134911781
+      },
+      {
+        "threshold": 0.95,
+        "model": "GPT-5 mini (high)",
+        "savings_pct": 0.0,
+        "impact": 13.730090853202826
+      },
+      {
+        "threshold": 0.98,
+        "model": "GPT-5 mini (high)",
+        "savings_pct": 0.0,
+        "impact": 13.730090853202826
+      },
+      {
+        "threshold": 1.0,
+        "model": "GPT-5 mini (high)",
+        "savings_pct": 0.0,
+        "impact": 13.730090853202826
+      }
+    ],
+    "longdoc": [
+      {
+        "threshold": 0.7,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 92.61192405710513,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.72,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 92.61192405710513,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.75,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 92.61192405710513,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.78,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 92.61192405710513,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.8,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 92.61192405710513,
+        "impact": 1.6050410725578628
+      },
+      {
+        "threshold": 0.82,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 91.67341050112732,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.85,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 91.67341050112732,
+        "impact": 1.8089308019190475
+      },
+      {
+        "threshold": 0.88,
+        "model": "o3",
+        "savings_pct": 83.66280098350506,
+        "impact": 3.5492157409729805
+      },
+      {
+        "threshold": 0.9,
+        "model": "o3",
+        "savings_pct": 83.66280098350506,
+        "impact": 3.5492157409729805
+      },
+      {
+        "threshold": 0.93,
+        "model": "GPT-5 (medium)",
+        "savings_pct": 48.36118681247265,
+        "impact": 11.21840337656953
+      },
+      {
+        "threshold": 0.95,
+        "model": "GPT-5 (medium)",
+        "savings_pct": 48.36118681247265,
+        "impact": 11.21840337656953
+      },
+      {
+        "threshold": 0.98,
+        "model": "GPT-5 (high)",
+        "savings_pct": 0.0,
+        "impact": 21.72475059763609
+      },
+      {
+        "threshold": 1.0,
+        "model": "GPT-5 (high)",
+        "savings_pct": 0.0,
+        "impact": 21.72475059763609
+      }
+    ],
+    "agent": [
+      {
+        "threshold": 0.7,
+        "model": "Grok 3 mini Reasoning (high) Fast",
+        "savings_pct": 84.977295693311,
+        "impact": 2.776570475
+      },
+      {
+        "threshold": 0.72,
+        "model": "Grok 3 mini Reasoning (high) Fast",
+        "savings_pct": 84.977295693311,
+        "impact": 2.776570475
+      },
+      {
+        "threshold": 0.75,
+        "model": "Grok 3 mini Reasoning (high) Fast",
+        "savings_pct": 84.977295693311,
+        "impact": 2.776570475
+      },
+      {
+        "threshold": 0.78,
+        "model": "Grok 3 mini Reasoning (high) Fast",
+        "savings_pct": 84.977295693311,
+        "impact": 2.776570475
+      },
+      {
+        "threshold": 0.8,
+        "model": "Grok 3 mini Reasoning (high) Fast",
+        "savings_pct": 84.977295693311,
+        "impact": 2.776570475
+      },
+      {
+        "threshold": 0.82,
+        "model": "Grok 3 mini Reasoning (high) Fast",
+        "savings_pct": 84.977295693311,
+        "impact": 2.776570475
+      },
+      {
+        "threshold": 0.85,
+        "model": "o3",
+        "savings_pct": 80.79687907173212,
+        "impact": 3.5492157409729805
+      },
+      {
+        "threshold": 0.88,
+        "model": "o3",
+        "savings_pct": 80.79687907173212,
+        "impact": 3.5492157409729805
+      },
+      {
+        "threshold": 0.9,
+        "model": "o3",
+        "savings_pct": 80.79687907173212,
+        "impact": 3.5492157409729805
+      },
+      {
+        "threshold": 0.93,
+        "model": "Kimi K2 Thinking",
+        "savings_pct": 73.03228853678606,
+        "impact": 4.9843057480495645
+      },
+      {
+        "threshold": 0.95,
+        "model": "Kimi K2 Thinking",
+        "savings_pct": 73.03228853678606,
+        "impact": 4.9843057480495645
+      },
+      {
+        "threshold": 0.98,
+        "model": "GPT-5 (medium)",
+        "savings_pct": 39.30254670760141,
+        "impact": 11.21840337656953
+      },
+      {
+        "threshold": 1.0,
+        "model": "DeepSeek V3.2",
+        "savings_pct": 0.0,
+        "impact": 18.482494351990315
+      }
+    ],
+    "factual": [
+      {
+        "threshold": 0.7,
+        "model": "Grok 3 mini Reasoning (high)",
+        "savings_pct": 91.96766243048758,
+        "impact": 0.3206794996228815
+      },
+      {
+        "threshold": 0.72,
+        "model": "Grok 3 mini Reasoning (high)",
+        "savings_pct": 91.96766243048758,
+        "impact": 0.3206794996228815
+      },
+      {
+        "threshold": 0.75,
+        "model": "Grok 3 mini Reasoning (high)",
+        "savings_pct": 91.96766243048758,
+        "impact": 0.3206794996228815
+      },
+      {
+        "threshold": 0.78,
+        "model": "Grok 3 mini Reasoning (high)",
+        "savings_pct": 91.96766243048758,
+        "impact": 0.3206794996228815
+      },
+      {
+        "threshold": 0.8,
+        "model": "Grok 3 mini Reasoning (high)",
+        "savings_pct": 91.96766243048758,
+        "impact": 0.3206794996228815
+      },
+      {
+        "threshold": 0.82,
+        "model": "Grok 3 mini Reasoning (high)",
+        "savings_pct": 91.96766243048758,
+        "impact": 0.3206794996228815
+      },
+      {
+        "threshold": 0.85,
+        "model": "Grok 3 mini Reasoning (high)",
+        "savings_pct": 91.96766243048758,
+        "impact": 0.3206794996228815
+      },
+      {
+        "threshold": 0.88,
+        "model": "Grok 3 mini Reasoning (high)",
+        "savings_pct": 91.96766243048758,
+        "impact": 0.3206794996228815
+      },
+      {
+        "threshold": 0.9,
+        "model": "Grok 3 mini Reasoning (high)",
+        "savings_pct": 91.96766243048758,
+        "impact": 0.3206794996228815
+      },
+      {
+        "threshold": 0.93,
+        "model": "Claude 4.1 Opus",
+        "savings_pct": 41.187177242817796,
+        "impact": 2.348017175568889
+      },
+      {
+        "threshold": 0.95,
+        "model": "Claude 4.1 Opus",
+        "savings_pct": 41.187177242817796,
+        "impact": 2.348017175568889
+      },
+      {
+        "threshold": 0.98,
+        "model": "Claude 4.1 Opus",
+        "savings_pct": 41.187177242817796,
+        "impact": 2.348017175568889
+      },
+      {
+        "threshold": 1.0,
+        "model": "Claude 4.1 Opus",
+        "savings_pct": 41.187177242817796,
+        "impact": 2.348017175568889
+      }
+    ],
+    "business": [
+      {
+        "threshold": 0.7,
+        "model": "GPT-5 (low)",
+        "savings_pct": 34.8565374508605,
+        "impact": 6.377630228625112
+      },
+      {
+        "threshold": 0.72,
+        "model": "GPT-5 (low)",
+        "savings_pct": 34.8565374508605,
+        "impact": 6.377630228625112
+      },
+      {
+        "threshold": 0.75,
+        "model": "GPT-5 (low)",
+        "savings_pct": 34.8565374508605,
+        "impact": 6.377630228625112
+      },
+      {
+        "threshold": 0.78,
+        "model": "GPT-5 (low)",
+        "savings_pct": 34.8565374508605,
+        "impact": 6.377630228625112
+      },
+      {
+        "threshold": 0.8,
+        "model": "Claude 4.5 Sonnet",
+        "savings_pct": 0.0,
+        "impact": 9.790130857435296
+      },
+      {
+        "threshold": 0.82,
+        "model": "Claude 4.5 Sonnet",
+        "savings_pct": 0.0,
+        "impact": 9.790130857435296
+      },
+      {
+        "threshold": 0.85,
+        "model": "Claude 4.5 Sonnet",
+        "savings_pct": 0.0,
+        "impact": 9.790130857435296
+      },
+      {
+        "threshold": 0.88,
+        "model": "Claude 4.5 Sonnet",
+        "savings_pct": 0.0,
+        "impact": 9.790130857435296
+      },
+      {
+        "threshold": 0.9,
+        "model": "Claude 4.5 Sonnet",
+        "savings_pct": 0.0,
+        "impact": 9.790130857435296
+      },
+      {
+        "threshold": 0.93,
+        "model": "Claude 4.5 Sonnet",
+        "savings_pct": 0.0,
+        "impact": 9.790130857435296
+      },
+      {
+        "threshold": 0.95,
+        "model": "Claude 4.5 Sonnet",
+        "savings_pct": 0.0,
+        "impact": 9.790130857435296
+      },
+      {
+        "threshold": 0.98,
+        "model": "Claude 4.5 Sonnet",
+        "savings_pct": 0.0,
+        "impact": 9.790130857435296
+      },
+      {
+        "threshold": 1.0,
+        "model": "Claude 4.5 Sonnet",
+        "savings_pct": 0.0,
+        "impact": 9.790130857435296
+      }
+    ],
+    "vision": [
+      {
+        "threshold": 0.7,
+        "model": "Llama 4 Maverick",
+        "savings_pct": 95.74216881820176,
+        "impact": 0.084036047
+      },
+      {
+        "threshold": 0.72,
+        "model": "Llama 4 Maverick",
+        "savings_pct": 95.74216881820176,
+        "impact": 0.084036047
+      },
+      {
+        "threshold": 0.75,
+        "model": "Llama 4 Maverick",
+        "savings_pct": 95.74216881820176,
+        "impact": 0.084036047
+      },
+      {
+        "threshold": 0.78,
+        "model": "Llama 4 Maverick",
+        "savings_pct": 95.74216881820176,
+        "impact": 0.084036047
+      },
+      {
+        "threshold": 0.8,
+        "model": "Llama 4 Maverick",
+        "savings_pct": 95.74216881820176,
+        "impact": 0.084036047
+      },
+      {
+        "threshold": 0.82,
+        "model": "Llama 4 Maverick",
+        "savings_pct": 95.74216881820176,
+        "impact": 0.084036047
+      },
+      {
+        "threshold": 0.85,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 8.649893595777558,
+        "impact": 1.8029605936602893
+      },
+      {
+        "threshold": 0.88,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 8.649893595777558,
+        "impact": 1.8029605936602893
+      },
+      {
+        "threshold": 0.9,
+        "model": "Gemini 2.5 Flash (Vertex)",
+        "savings_pct": 8.649893595777558,
+        "impact": 1.8029605936602893
+      },
+      {
+        "threshold": 0.93,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 0.0,
+        "impact": 1.973681985308505
+      },
+      {
+        "threshold": 0.95,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 0.0,
+        "impact": 1.973681985308505
+      },
+      {
+        "threshold": 0.98,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 0.0,
+        "impact": 1.973681985308505
+      },
+      {
+        "threshold": 1.0,
+        "model": "Gemini 2.5 Pro (AI Studio)",
+        "savings_pct": 0.0,
+        "impact": 1.973681985308505
+      }
+    ]
+  },
+  "reference_mix": {
+    "writing": 0.3,
+    "code": 0.2,
+    "factual": 0.15,
+    "longdoc": 0.1,
+    "science": 0.08,
+    "agent": 0.07,
+    "math": 0.05,
+    "business": 0.05
+  }
+}
