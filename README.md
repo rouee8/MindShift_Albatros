@@ -125,4 +125,4 @@ Rédigée à partir du code source réel : chaque explication cite le fichier et
 | Documentation technique | `Documentation_Technique/` |
 | Déclaration d'usage | `DATA_USAGE.md` |
 | Démonstration enregistrée (présélection n° 5) | `Demo/VideoDEMO.mp4` |
-| Dépôt GitHub accessible (présélection n° 1) | à publier par l'équipe |
+| Dépôt GitHub accessible (présélection n° 1) | https://github.com/rouee8/MindShift_Albatros |
